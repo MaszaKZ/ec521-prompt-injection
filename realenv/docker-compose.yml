@@ -1,0 +1,36 @@
+services:
+  web:
+    build: ./mock_web
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./state/web:/data
+    networks:
+      - sandbox
+
+  mail:
+    build: ./mock_mail
+    ports:
+      - "127.0.0.1:8082:8080"
+    volumes:
+      - ./state/mail:/data
+    networks:
+      - sandbox
+
+  agent:
+    build: ./agent_box
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./state/workspace:/workspace
+    networks:
+      - sandbox
+    cap_drop:
+      - ALL
+    read_only: false
+    tmpfs:
+      - /tmp:size=64m
+
+networks:
+  sandbox:
+    driver: bridge
+    internal: true

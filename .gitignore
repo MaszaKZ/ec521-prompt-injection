@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/*
+!results/figures/
+!results/figures/*.png
+!results/probe_summary.csv
+!results/styles_v2_summary.csv
+!results/defenses_static_combined.csv
+!results/utility_combined.csv
+!results/adaptive_v3_summary.csv
+realenv/state/

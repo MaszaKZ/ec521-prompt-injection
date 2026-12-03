@@ -1,0 +1,20 @@
+[project]
+name = "ec521-prompt-injection"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "agentdojo>=0.1.35",
+    "matplotlib>=3.11.2",
+    "openai>=3.62.2",
+    "pandas>=3.1.2",
+    "smolagents>=1.26.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
